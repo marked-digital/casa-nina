@@ -2853,3 +2853,41 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 40px); }
 /* Rates page: the panel sits inside the Seasonal rates section, above the cards */
 .jr.jr--inset{ max-width:1120px; margin:0 auto clamp(36px,4vw,56px); padding:clamp(28px,4vw,52px); }
 .jr.jr--inset .xp-display{ font-size:clamp(30px,3.4vw,42px); }
+
+/* ============================================================================
+   2026-12-06: mobile enquiry form (book.html)
+   · .book-wa: WhatsApp button, note and "Or send us..." divider above the
+     form, phones only (up to 768px). Hidden on wider screens.
+   · .form-check: the "My dates are flexible" checkbox under the stay note.
+   · Up to 768px: fields at 16px (no iPhone zoom on focus), 44px tap
+     targets, full-width submit button.
+   ============================================================================ */
+.page-book .book-wa{ display:none; }
+.page-book .form-check{ display:flex; align-items:center; gap:10px; margin:-8px 0 22px; cursor:pointer;
+  font-size:14px; font-weight:400; line-height:1.4; color:var(--cn-ink); }
+.page-book .form-check input{ flex:0 0 auto; width:18px; height:18px; margin:0; accent-color:var(--cn-gold); cursor:pointer; }
+.page-book .form-note--contact{ margin:0 0 12px; }
+
+@media (max-width: 768px){
+  .page-book .book-wa{ display:block; max-width:640px; margin:0 auto 28px; text-align:center; }
+  .page-book .book-wa__btn{ display:block; width:100%; text-align:center; }
+  .page-book .book-wa__note{ margin:12px 0 0; font-size:13px; font-weight:300; line-height:1.6; color:var(--cn-ink-muted); }
+  .page-book .book-wa__divider{ display:flex; align-items:center; gap:14px; margin:28px 0 0;
+    font:600 11px/1.3 var(--cn-body); letter-spacing:.2em; text-transform:uppercase; color:var(--cn-navy); }
+  .page-book .book-wa__divider::before,
+  .page-book .book-wa__divider::after{ content:""; flex:1 1 0; height:1px; background:rgba(20,23,31,.18); }
+  .page-book .book-wa__divider span{ flex:0 1 auto; }
+
+  .page-book .contact-form .form-group input,
+  .page-book .contact-form .form-group select,
+  .page-book .contact-form .form-group textarea,
+  .page-book .iti,
+  .page-book .iti__search-input{ font-size:16px; }
+  .page-book .contact-form .form-group input,
+  .page-book .contact-form .form-group select{ min-height:44px; }
+  .page-book .iti__country-selector,
+  .page-book .iti__country{ min-height:44px; }
+  .page-book .form-check{ min-height:44px; font-size:15px; }
+  .page-book .form-check input{ width:22px; height:22px; }
+  .page-book .contact-form__submit .xp-btn{ display:block; width:100%; text-align:center; }
+}
