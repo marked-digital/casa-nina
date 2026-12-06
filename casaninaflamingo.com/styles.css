@@ -2792,7 +2792,7 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 40px); }
 }
 .jr-bar__close:hover,
 .jr-bar__close:focus-visible{ opacity:1; }
-@media (max-width: 760px){
+@media (max-width: 900px){   /* the long version wraps below this; phones and portrait tablets get the short one */
   .jr-bar{ padding:8px 44px 8px 16px; }
   .jr-bar__long{ display:none; }
   .jr-bar__short{ display:inline; }
