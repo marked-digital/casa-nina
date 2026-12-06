@@ -2898,3 +2898,20 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 40px); }
   .jr-hero{ max-width:none; margin-top:40px; }
   .jr-hero__badge{ right:16px; }
 }
+
+/* Book page: the January rate inside each booking card, in place of the "From" price while the
+   offer runs. When main.js removes .jr-card after the offer, the "From" price shows again. */
+.page-book .booking-card:has(.jr-card) .option-card__from{ display:none; }
+.page-book .jr-card{ margin:auto 0 24px; padding:20px 0 0; border-top:2px solid var(--cn-gold); }
+.page-book .jr-card__top{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px 12px; margin:0 0 8px; }   /* centred, like the rest of the card */
+.page-book .jr-card__label{ font:700 11px/1.3 var(--cn-body); letter-spacing:.2em; text-transform:uppercase; color:var(--cn-navy); }
+.page-book .jr-card__badge{ flex:none; padding:6px 10px; background:var(--cn-gold); color:var(--cn-navy-deep);
+  font:700 10px/1 var(--cn-body); letter-spacing:.18em; text-transform:uppercase; }
+.page-book .jr-card__dates{ margin:0 0 14px; font-size:14px; font-weight:400; color:var(--cn-ink-muted); }
+.page-book .jr-card__price{ margin:0; font:500 clamp(36px,3.4vw,44px)/1 var(--cn-display); color:var(--cn-navy); }
+.page-book .jr-card__price s{ display:block; margin-bottom:6px; font:400 14px/1.2 var(--cn-body); color:var(--cn-ink-muted); }
+.page-book .jr-card__unit{ margin-left:8px; font:400 13px/1 var(--cn-body); letter-spacing:.04em; color:var(--cn-ink-muted); }
+.page-book .jr-card__more{ display:block; margin-top:14px; font-size:13px; letter-spacing:.02em; color:var(--cn-navy);
+  text-decoration:underline; text-decoration-color:rgba(194,154,91,.6); text-underline-offset:3px; }
+.page-book .jr-card__more:hover{ text-decoration-color:var(--cn-gold); }
+.page-book #january-rate{ scroll-margin-top:calc(var(--xp-header-h, 68px) + 8px); }
