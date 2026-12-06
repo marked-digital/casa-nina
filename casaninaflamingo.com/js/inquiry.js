@@ -35,11 +35,19 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    /* Email and WhatsApp are each optional, but we need one of them to reply. #phone is
+       filled from #phone-input on submit (book.html); the raw input is checked too. */
+    if (!val('email') && !val('phone') && !val('phone-input').replace(/\D/g, '')) {
+      show('error', 'Please add an email or a WhatsApp number so we can reply.');
+      return;
+    }
     if (form.querySelector('[name="botcheck"]') && form.querySelector('[name="botcheck"]').checked) return;
 
     var option = form.querySelector('#option');
     var optionLabel = option ? option.options[option.selectedIndex].text : '';
-    var dates = val('checkin') && val('checkout') ? nice(val('checkin')) + ' to ' + nice(val('checkout')) : 'dates not given';
+    var flexEl = form.querySelector('[name="dates_flexible"]');
+    var flexible = !!(flexEl && flexEl.checked);
+    var dates = val('checkin') && val('checkout') ? nice(val('checkin')) + ' to ' + nice(val('checkout')) : (flexible ? 'flexible dates' : 'dates not given');
     var jr = window.CN_JANUARY_RATE, jrNights = 0, nights = 0;
     if (jr && jr.active && val('checkin') && val('checkout')) {
       var ci = val('checkin').split('-'), co = val('checkout').split('-');
@@ -51,18 +59,19 @@
       access_key: key,
       subject: 'Availability request: ' + dates + ' (' + (val('option') === 'half' ? 'Half Casa' : 'Full Casa') + ')' + (jrNights ? ' \u00b7 January rate' : ''),
       from_name: 'Casa Nina Flamingo website',
-      replyto: val('email'),
       'Check-in': val('checkin') || '—',
       'Check-out': val('checkout') || '—',
+      'Dates flexible': flexible ? 'Yes' : 'No',
       'Guests': val('guests') || '—',
       'Option': optionLabel,
       'Name': val('name'),
-      'Email': val('email'),
+      'Email': val('email') || '—',
       'WhatsApp / phone': val('phone') || '—',
       'Country': val('phone-country') || '—',
       'Message': val('message') || '—',
       'Page': location.href.split('#')[0]
     };
+    if (val('email')) payload.replyto = val('email');   /* email is optional now: no empty reply-to */
     if (jrNights) {
       payload['Offer'] = 'January rate: ' + jrNights + ' of ' + nights + ' nights at ' +
         jr.usd(val('option') === 'half' ? jr.half : jr.full) + ' USD';
