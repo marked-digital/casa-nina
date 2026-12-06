@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261206">
 </head>
 <body class="page-cn page-rates">
 
@@ -157,6 +157,31 @@
         </ul>
       </div>
 
+      <!-- THE JANUARY RATE: one-off promotion for nights January 6 to 31, 2027.
+           main.js removes [data-promo] after January 28, 2027; delete this panel and the Holiday card note in February. -->
+      <div class="jr jr--inset fade-in" id="january-rate" data-promo>
+        <div class="jr__inner">
+          <div class="jr__copy">
+            <p class="xp-eyebrow">Nights from January 6 to 31</p>
+            <h3 class="xp-display xp-display--3">The January rate</h3>
+            <p class="jr__lede">Stay any nights from January 6 to 31 and the whole house is $1,999 USD a night, 20% below our high-season rate. The Half Casa is $699 USD a night, 30% below.</p>
+          </div>
+          <div class="jr__rates">
+            <div class="jr__rate">
+              <p class="jr__name">Full Casa <span>7 bedrooms &middot; up to 14 guests</span></p>
+              <p class="jr__price"><s><span class="jr__sr">High-season rate </span>$2,499</s>$1,999<span class="jr__unit">USD / night</span></p>
+              <a href="book.html?option=full&amp;month=2027-01#availability" data-promo-slot="rates_full" class="xp-btn xp-btn--solid">Check Full Casa dates</a>
+            </div>
+            <div class="jr__rate">
+              <p class="jr__name">Half Casa <span>3 bedrooms &middot; 4 to 6 guests</span></p>
+              <p class="jr__price"><s><span class="jr__sr">High-season rate </span>$999</s>$699<span class="jr__unit">USD / night</span></p>
+              <a href="book.html?option=half&amp;month=2027-01#availability" data-promo-slot="rates_half" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
+            </div>
+          </div>
+        </div>
+        <p class="jr__fine">For nights from January 6 to 31, 2027. Four-night minimum. Nights outside those dates are at the seasonal rate. Subject to availability.</p>
+      </div>
+
       <div class="season-grid">
         <article class="season-card fade-in" data-season="high">
           <h3 class="season-card__name">High season</h3>
@@ -188,6 +213,7 @@
         <article class="season-card season-card--holiday fade-in" data-season="holiday">
           <h3 class="season-card__name">Holiday season</h3>
           <p class="season-card__dates">December 17 &ndash; January 7</p>
+          <p class="season-card__promo" data-promo>This season, January 6 and 7 are at the January rate.</p>
           <dl class="season-card__rates">
             <div><dt>Full Casa <span>7 Bedrooms</span></dt><dd><span class="season-card__price">$3,499</span>USD / night</dd></div>
             <div><dt>Half Casa <span>3 Bedrooms</span></dt><dd><span class="season-card__price season-card__price--none">Not offered</span>over the holidays</dd></div>
@@ -231,7 +257,8 @@
             <p class="booking-card__sub">3 Bedrooms &middot; Sleeps Up to 6 Guests</p>
             <p class="option-card__text">Enjoy the privacy of a complete first-floor residence featuring three bedrooms, a fully equipped kitchen, living area and exclusive patio and infinity pool.</p>
             <p class="option-card__text">The remainder of the villa is never rented to other guests during your stay.</p>
-            <p class="option-card__text option-card__note">Not offered over the holidays, <span class="cn-nowrap">December 17 &ndash; January 7</span>.</p>
+            <!-- January 5 for the 2026-27 holidays only (January 6 and 7 are at the January rate). Restore "January 7" in February 2027. -->
+            <p class="option-card__text option-card__note">Not offered over the holidays, <span class="cn-nowrap">December 17 &ndash; January 5</span>.</p>
             <p class="option-card__from">From<strong>$699 USD / night</strong></p>
             <div class="booking-card__btns">
               <a href="book.html?option=half#availability" class="xp-btn xp-btn--solid">Check availability</a>
@@ -772,7 +799,7 @@
   <!-- schema:end -->
   <script src="js/lenis.min.js"></script>
   <script src="js/smooth-scroll.js"></script>
-  <script src="main.js"></script>
+  <script src="main.js?v=20261206"></script>
   <script src="js/rates.js"></script>
 
 

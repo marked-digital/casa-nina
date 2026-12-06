@@ -61,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/home-hero-villa-pool.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261206">
 </head>
 <body class="page-cn page-home">
 
@@ -126,6 +126,21 @@
       <p class="rate-note"><a href="rates.html">See our seasonal rates</a></p>
     </div>
     <div class="xp-hero__cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- THE JANUARY RATE: one-off promotion for nights January 6 to 31, 2027.
+       main.js removes [data-promo] after January 28, 2027; delete this section in February. -->
+  <section class="jr-band" aria-labelledby="jr-band-title" data-promo>
+    <div class="container">
+      <div class="jr-band__inner fade-in">
+        <div>
+          <p class="xp-eyebrow">Nights from January 6 to 31</p>
+          <h2 class="jr-band__title" id="jr-band-title">The January rate</h2>
+          <p class="jr-band__text">The whole house at $1,999 USD a night, or the Half Casa at $699. That is 20% and 30% below our high-season rates, in the heart of the dry season.</p>
+        </div>
+        <a href="book.html#january-rate" data-promo-slot="home_band" class="xp-btn xp-btn--solid">See January dates</a>
+      </div>
+    </div>
   </section>
 
   <!-- THE FILM: click-to-play panel. The player is created only when the button is pressed
@@ -901,7 +916,7 @@
   <script src="js/lenis.min.js"></script>
   <script src="js/smooth-scroll.js"></script>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=20261206"></script>
   <script>
   (function(){
     var fig = document.getElementById("filmPlayer"); if(!fig) return;

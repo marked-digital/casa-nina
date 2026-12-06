@@ -18,6 +18,11 @@
      four-night minimum; over the holidays (nights of December 17 to January 7,
      the Holiday season on rates.html) seven nights and the Full Casa only.
      It never blocks a request: the team confirms every one personally.
+   · The January rate (window.CN_JANUARY_RATE, set in main.js): its nights get
+     a gold dot, the line under the calendar names the rate, and those nights
+     are not holiday nights (January 6 and 7, 2027: four-night minimum and
+     the Half Casa offered). Links with data-cal-month="YYYY-MM", and
+     book.html?month=YYYY-MM, open the calendar on that month.
    No dependencies.
    ============================================================================ */
 (function(){
@@ -37,6 +42,8 @@
   var checkoutEl = document.getElementById('checkout');
   var optionEl   = document.getElementById('option');
   var MIN_NIGHTS = 4, HOLIDAY_MIN_NIGHTS = 7;
+  var JR = window.CN_JANUARY_RATE && window.CN_JANUARY_RATE.active ? window.CN_JANUARY_RATE : null;
+  var HOLIDAY_ENDS = JR ? 'January\u00a05' : 'January\u00a07';   /* the January rate takes January 6 and 7, 2027 */
 
   var NOTES = {
     live:       'Availability is refreshed a few times a day from our booking calendar. Every request is confirmed personally by our team.',
@@ -62,7 +69,8 @@
     return false;
   }
   function rangeHasBlockedNight(a, b){ for (var d = new Date(a); d < b; d = addDays(d, 1)){ if (isBlockedNight(d)) return true; } return false; }
-  function isHolidayNight(d){ var m = d.getMonth(), day = d.getDate(); return (m === 11 && day >= 17) || (m === 0 && day <= 7); }   /* same rule as js/rates.js */
+  function isPromoNight(d){ return !!(JR && JR.isNight(d)); }
+  function isHolidayNight(d){ if (isPromoNight(d)) return false; var m = d.getMonth(), day = d.getDate(); return (m === 11 && day >= 17) || (m === 0 && day <= 7); }   /* same rule as js/rates.js, minus January-rate nights */
   function rangeHasHolidayNight(a, b){ for (var d = new Date(a); d < b; d = addDays(d, 1)){ if (isHolidayNight(d)) return true; } return false; }
   function monthsVisible(){ return window.matchMedia('(min-width: 760px)').matches ? 2 : 1; }
   var fmtMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
@@ -100,6 +108,7 @@
       var label = fmtLong.format(date);
       if (past){ b.disabled = true; b.classList.add('is-past'); }
       else if (blockedNight){ b.classList.add('is-blocked'); label += ', booked'; }
+      else if (isPromoNight(date)){ b.classList.add('is-promo'); label += ', January rate'; }
       if (sameDay(date, today)) b.classList.add('is-today');
       if (selStart && sameDay(date, selStart)) b.classList.add('is-start');
       if (selEnd && sameDay(date, selEnd)) b.classList.add('is-end');
@@ -131,9 +140,15 @@
       var n = nightsBetween(selStart, selEnd);
       var text = fmtShort.format(selStart) + ' \u2192 ' + fmtShort.format(selEnd) + ' \u00b7 ' + n + (n === 1 ? ' night' : ' nights');
       if (rangeHasHolidayNight(selStart, selEnd)){
-        if (optionEl && optionEl.value === 'half') text += ' \u00b7 the Half Casa is not offered over the holidays, December\u00a017\u00a0\u2013\u2060\u00a0January\u00a07';   /* the dates never split, even after the dash */
+        if (optionEl && optionEl.value === 'half') text += ' \u00b7 the Half Casa is not offered over the holidays, December\u00a017\u00a0\u2013\u2060\u00a0' + HOLIDAY_ENDS;   /* the dates never split, even after the dash */
         else if (n < HOLIDAY_MIN_NIGHTS) text += ' \u00b7 seven-night minimum over the holidays';
       } else if (n < MIN_NIGHTS) text += ' \u00b7 four-night minimum';
+      var promo = JR ? JR.nightsIn(selStart, selEnd) : 0;
+      if (promo){
+        var rate = JR.usd(optionEl && optionEl.value === 'half' ? JR.half : JR.full) + ' USD a night';
+        text += promo === n ? ' \u00b7 January rate, ' + rate
+                            : ' \u00b7 ' + promo + ' of ' + n + ' nights at the January rate, ' + rate;
+      }
       pickEl.textContent = text; pickEl.hidden = false;
     } else if (selStart){
       pickEl.textContent = 'Check-in ' + fmtShort.format(selStart) + '. Now choose your check-out date.'; pickEl.hidden = false;
@@ -194,6 +209,20 @@
   if (checkinEl)  checkinEl.addEventListener('change', fromInputs);
   if (checkoutEl) checkoutEl.addEventListener('change', fromInputs);
   if (optionEl)   optionEl.addEventListener('change', function(){ if (selStart && selEnd) updatePick(); });
+
+  /* Open the calendar on a given month: data-cal-month="2027-01" on a link, or book.html?month=2027-01 */
+  function showMonth(ym){
+    var m = /^(\d{4})-(\d{2})$/.exec(ym || ''); if (!m) return;
+    var target = new Date(+m[1], +m[2] - 1, 1);
+    if (target < new Date(today.getFullYear(), today.getMonth(), 1)) return;
+    if (!selStart) { view = target; render(); }
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('[data-cal-month]') : null;
+    if (a) showMonth(a.getAttribute('data-cal-month'));
+  });
+  var qMonth = /[?&]month=(\d{4}-\d{2})/.exec(location.search);
+  if (qMonth) view = (function(){ var p = qMonth[1].split('-'); var t = new Date(+p[0], +p[1] - 1, 1); return t < view ? view : t; })();
   var mq = window.matchMedia('(min-width: 760px)');
   (mq.addEventListener ? mq.addEventListener('change', render) : mq.addListener(render));
 

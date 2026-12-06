@@ -11,6 +11,9 @@
    · No key yet, or JavaScript off: the form's own action (mailto:) still
      works, exactly as before.
    · A hidden "botcheck" field is a honeypot: bots fill it, people never see it.
+   · The January rate (window.CN_JANUARY_RATE, set in main.js): when the stay
+     includes January-rate nights, the subject line ends "· January rate", the
+     email gains an Offer line, and generate_lead carries offer=january_rate.
    ============================================================================ */
 (function () {
   'use strict';
@@ -37,9 +40,16 @@
     var option = form.querySelector('#option');
     var optionLabel = option ? option.options[option.selectedIndex].text : '';
     var dates = val('checkin') && val('checkout') ? nice(val('checkin')) + ' to ' + nice(val('checkout')) : 'dates not given';
+    var jr = window.CN_JANUARY_RATE, jrNights = 0, nights = 0;
+    if (jr && jr.active && val('checkin') && val('checkout')) {
+      var ci = val('checkin').split('-'), co = val('checkout').split('-');
+      var inD = new Date(+ci[0], +ci[1] - 1, +ci[2]), outD = new Date(+co[0], +co[1] - 1, +co[2]);
+      jrNights = jr.nightsIn(inD, outD);
+      nights = Math.round((outD - inD) / 86400000);
+    }
     var payload = {
       access_key: key,
-      subject: 'Availability request: ' + dates + ' (' + (val('option') === 'half' ? 'Half Casa' : 'Full Casa') + ')',
+      subject: 'Availability request: ' + dates + ' (' + (val('option') === 'half' ? 'Half Casa' : 'Full Casa') + ')' + (jrNights ? ' \u00b7 January rate' : ''),
       from_name: 'Casa Nina Flamingo website',
       replyto: val('email'),
       'Check-in': val('checkin') || '—',
@@ -53,6 +63,10 @@
       'Message': val('message') || '—',
       'Page': location.href.split('#')[0]
     };
+    if (jrNights) {
+      payload['Offer'] = 'January rate: ' + jrNights + ' of ' + nights + ' nights at ' +
+        jr.usd(val('option') === 'half' ? jr.half : jr.full) + ' USD';
+    }
     /* Ad-click attribution (hidden fields filled by js/tracking.js): send the non-empty ones. */
     var attribution = form.querySelectorAll('input[type="hidden"][data-attribution]');
     for (var i = 0; i < attribution.length; i++) {
@@ -66,7 +80,9 @@
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d && d.success, data: d }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error((res.data && res.data.message) || 'send failed');
-        if (typeof gtag === "function") gtag("event", "generate_lead", { method: "web3forms", form_id: "booking_inquiry" });
+        var leadParams = { method: "web3forms", form_id: "booking_inquiry" };
+        if (jrNights) leadParams.offer = "january_rate";
+        if (typeof gtag === "function") gtag("event", "generate_lead", leadParams);
         if (typeof gtag === "function") gtag("event", "conversion", { send_to: "AW-18503477410/k6sqCPGW864dEKLRkvdE" });
         form.reset();
         /* Replace the form with a thank-you panel where it stood, and bring it into view. */

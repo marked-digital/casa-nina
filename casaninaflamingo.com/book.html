@@ -63,7 +63,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/gallery-pool-12.jpg" fetchpriority="high">
   <link rel="stylesheet" href="vendor/intl-tel-input/css/intlTelInput.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261206">
 </head>
 <body class="page-cn page-book">
 
@@ -120,6 +120,34 @@
     <div class="xp-hero__cue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </section>
 
+  <!-- THE JANUARY RATE: one-off promotion for nights January 6 to 31, 2027. The site-wide bar links here.
+       main.js removes [data-promo] after January 28, 2027; delete this section in February. -->
+  <section class="jr section-padding-sm" id="january-rate" aria-labelledby="jr-title" data-promo>
+    <div class="container">
+      <div class="jr__inner fade-in">
+        <div class="jr__copy">
+          <p class="xp-eyebrow">Nights from January 6 to 31</p>
+          <h2 class="xp-display xp-display--3" id="jr-title">The January rate</h2>
+          <p class="jr__lede">Stay any nights from January 6 to 31 and the whole house is $1,999 USD a night, 20% below our high-season rate. The Half Casa, the first-floor home for four to six, is $699 USD a night, 30% below.</p>
+          <p class="jr__lede">January is the heart of the Guanacaste dry season: reliable sunshine, mornings at the pool and evenings on the rooftop.</p>
+        </div>
+        <div class="jr__rates">
+          <div class="jr__rate">
+            <p class="jr__name">Full Casa <span>7 bedrooms &middot; up to 14 guests</span></p>
+            <p class="jr__price"><s><span class="jr__sr">High-season rate </span>$2,499</s>$1,999<span class="jr__unit">USD / night</span></p>
+            <a href="#availability" data-option="full" data-cal-month="2027-01" data-promo-slot="book_full" class="xp-btn xp-btn--solid">Check Full Casa dates</a>
+          </div>
+          <div class="jr__rate">
+            <p class="jr__name">Half Casa <span>3 bedrooms &middot; 4 to 6 guests</span></p>
+            <p class="jr__price"><s><span class="jr__sr">High-season rate </span>$999</s>$699<span class="jr__unit">USD / night</span></p>
+            <a href="#availability" data-option="half" data-cal-month="2027-01" data-promo-slot="book_half" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
+          </div>
+        </div>
+      </div>
+      <p class="jr__fine fade-in">For nights from January 6 to 31, 2027. Four-night minimum. Nights outside those dates are at the seasonal rate. Subject to availability.</p>
+    </div>
+  </section>
+
   <!-- BOOKING OPTIONS -->
   <section class="book-options section-padding" aria-labelledby="options-title">
     <div class="container">
@@ -161,7 +189,8 @@
             <li>Full kitchen &middot; Living &amp; dining area</li>
             <li>Pool access &middot; 24/7 security</li>
           </ul>
-          <p class="booking-card__note">Not offered over the holidays, <span class="cn-nowrap">December 17 &ndash; January 7</span>.</p>
+          <!-- January 5 for the 2026-27 holidays only (January 6 and 7 are at the January rate). Restore "January 7" in February 2027. -->
+          <p class="booking-card__note">Not offered over the holidays, <span class="cn-nowrap">December 17 &ndash; January 5</span>.</p>
           <p class="option-card__from">From<strong>$699 USD / night</strong><a href="rates.html#seasons">See all seasonal rates</a></p>
           <div class="booking-card__btns">
             <a href="#availability" data-option="half" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
@@ -205,6 +234,7 @@
             <li class="is-open">Available</li>
             <li class="is-blocked">Booked</li>
             <li class="is-picked">Your dates</li>
+            <li class="is-promo" data-promo>January rate</li>
           </ul>
           <p class="avail__pick" data-cal-pick aria-live="polite" hidden></p>
         </div>
@@ -836,8 +866,8 @@
   <!-- schema:end -->
   <script src="js/lenis.min.js"></script>
   <script src="js/smooth-scroll.js"></script>
-  <script src="main.js"></script>
-  <script src="js/inquiry.js?v=20261121" defer></script>
+  <script src="main.js?v=20261206"></script>
+  <script src="js/inquiry.js?v=20261206" defer></script>
   <!-- intl-tel-input 29.5.3, self-hosted in vendor/intl-tel-input -->
   <script src="vendor/intl-tel-input/js/intlTelInput.min.js"></script>
   <script>
@@ -877,7 +907,7 @@
       input.form.addEventListener('submit', sync, true);
     })();
   </script>
-  <script src="js/availability.js"></script>
+  <script src="js/availability.js?v=20261206"></script>
   <script>
   (function(){
     var sel = document.getElementById("option");
