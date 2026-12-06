@@ -2853,3 +2853,48 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 40px); }
 /* Rates page: the panel sits inside the Seasonal rates section, above the cards */
 .jr.jr--inset{ max-width:1120px; margin:0 auto clamp(36px,4vw,56px); padding:clamp(28px,4vw,52px); }
 .jr.jr--inset .xp-display{ font-size:clamp(30px,3.4vw,42px); }
+
+/* Homepage hero: January rate card. Beside the headline from 960px, under the buttons below that.
+   :has() keeps the two-column layout only while the card exists (main.js removes it after the offer). */
+.page-home .xp-hero__inner:has(> .jr-hero){ position:relative; z-index:2; }
+.jr-hero{
+  position:relative; max-width:440px; margin-top:36px;
+  padding:clamp(26px,2.6vw,36px);
+  background:rgba(10,22,38,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border:1px solid rgba(220,192,140,.4); border-top:3px solid var(--cn-gold);
+  box-shadow:0 24px 60px rgba(5,12,22,.45);
+  color:var(--cn-cream);
+}
+.jr-hero__badge{
+  position:absolute; top:-17px; right:24px; margin:0; padding:8px 14px;
+  background:var(--cn-gold); color:var(--cn-navy-deep);
+  font:700 11px/1 var(--cn-font-body); letter-spacing:.2em; text-transform:uppercase;
+}
+.jr-hero .xp-eyebrow{ margin:0 0 14px; }
+.jr-hero__title{ margin:0 0 22px; font:500 clamp(30px,2.7vw,40px)/1.05 var(--cn-display); color:var(--cn-white); }
+.jr-hero__rates{ margin:0 0 26px; padding:0; }
+.jr-hero__rates div{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; padding:16px 0; border-top:1px solid rgba(220,192,140,.25); }
+.jr-hero__rates div:last-child{ border-bottom:1px solid rgba(220,192,140,.25); }
+.jr-hero__rates dt{ font:600 11px/1.4 var(--cn-font-body); letter-spacing:.16em; text-transform:uppercase; color:var(--cn-white); }
+.jr-hero__rates dt span{ display:block; margin-top:4px; font-weight:400; letter-spacing:.04em; text-transform:none; color:rgba(245,240,231,.7); }
+.jr-hero__rates dd{ margin:0; text-align:right; line-height:1; }
+.jr-hero__rates s{ display:block; margin-bottom:4px; font:400 13px/1.2 var(--cn-font-body); color:rgba(245,240,231,.6); }
+.jr-hero__rates strong{ display:block; font:500 clamp(38px,3.6vw,52px)/1 var(--cn-display); color:var(--cn-gold-soft); }
+.jr-hero__unit{ display:block; margin-top:4px; font:300 12px/1.2 var(--cn-font-body); color:rgba(245,240,231,.72); }
+.jr-hero .xp-btn{ display:block; text-align:center; }
+.jr-hero__fine{ margin:14px 0 0; font-size:12.5px; font-weight:300; color:rgba(245,240,231,.62); }
+
+@media (min-width: 960px){
+  .page-home .xp-hero__inner:has(> .jr-hero){
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,420px);
+    column-gap:clamp(40px,5vw,88px); align-items:center;
+  }
+  .page-home .xp-hero__inner:has(> .jr-hero) > :not(.jr-hero){ grid-column:1; }
+  .page-home .xp-hero__inner:has(> .jr-hero) > .jr-hero{ grid-column:2; grid-row:1 / span 6; align-self:center; margin-top:0; }
+  /* the headline gives up a little width to the card */
+  .page-home .xp-hero__inner:has(> .jr-hero) h1{ font-size:clamp(2.8rem, min(6.2vw, 10.5vh), 6rem); }
+}
+@media (max-width: 520px){
+  .jr-hero{ max-width:none; margin-top:40px; }
+  .jr-hero__badge{ right:16px; }
+}

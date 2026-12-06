@@ -124,23 +124,28 @@
         <a href="gallery.html" class="xp-btn xp-btn--ghost">View Gallery</a>
       </div>
       <p class="rate-note"><a href="rates.html">See our seasonal rates</a></p>
+      <!-- THE JANUARY RATE: one-off promotion for nights January 6 to 31, 2027. Beside the headline on
+           desktop, under the buttons on phones. main.js removes [data-promo] after January 28, 2027;
+           delete this card in February. -->
+      <aside class="jr-hero" aria-labelledby="jr-hero-title" data-promo>
+        <p class="jr-hero__badge">Up to 30% off</p>
+        <p class="xp-eyebrow">The January rate</p>
+        <h2 class="jr-hero__title" id="jr-hero-title">Nights from <span class="cn-nowrap">January 6 to 31</span></h2>
+        <dl class="jr-hero__rates">
+          <div>
+            <dt>Full Casa <span>7 bedrooms &middot; up to 14</span></dt>
+            <dd><s><span class="jr__sr">High-season rate </span>$2,499</s><strong>$1,999</strong><span class="jr-hero__unit">USD / night</span></dd>
+          </div>
+          <div>
+            <dt>Half Casa <span>3 bedrooms &middot; 4 to 6</span></dt>
+            <dd><s><span class="jr__sr">High-season rate </span>$999</s><strong>$699</strong><span class="jr-hero__unit">USD / night</span></dd>
+          </div>
+        </dl>
+        <a href="book.html#january-rate" data-promo-slot="home_hero" class="xp-btn xp-btn--solid">See January dates</a>
+        <p class="jr-hero__fine">Four-night minimum. Subject to availability.</p>
+      </aside>
     </div>
     <div class="xp-hero__cue" aria-hidden="true"><span>Scroll</span><i></i></div>
-  </section>
-
-  <!-- THE JANUARY RATE: one-off promotion for nights January 6 to 31, 2027.
-       main.js removes [data-promo] after January 28, 2027; delete this section in February. -->
-  <section class="jr-band" aria-labelledby="jr-band-title" data-promo>
-    <div class="container">
-      <div class="jr-band__inner fade-in">
-        <div>
-          <p class="xp-eyebrow">Nights from January 6 to 31</p>
-          <h2 class="jr-band__title" id="jr-band-title">The January rate</h2>
-          <p class="jr-band__text">The whole house at $1,999 USD a night, or the Half Casa at $699. That is 20% and 30% below our high-season rates, in the heart of the dry season.</p>
-        </div>
-        <a href="book.html#january-rate" data-promo-slot="home_band" class="xp-btn xp-btn--solid">See January dates</a>
-      </div>
-    </div>
   </section>
 
   <!-- THE FILM: click-to-play panel. The player is created only when the button is pressed
