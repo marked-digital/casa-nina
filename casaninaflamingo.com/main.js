@@ -62,11 +62,15 @@ window.CN_JANUARY_RATE = (function () {
   bar.className = 'jr-bar';
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', 'The January rate');
+  var href = onBook ? '#january-rate' : 'book.html#january-rate';
+  /* Two versions; styles.css shows the long one on wider screens and the short one on phones. */
   bar.innerHTML =
-    '<p class="jr-bar__text"><strong>The January rate.</strong> ' +
-    '<span class="jr-bar__long">The Full Casa at ' + jr.usd(jr.full) + ' USD a night, the Half Casa at ' + jr.usd(jr.half) + ', for nights from January 6 to 31.</span>' +
-    '<span class="jr-bar__short">From ' + jr.usd(jr.half) + ' USD a night, January 6 to 31.</span> ' +
-    '<a href="' + (onBook ? '#january-rate' : 'book.html#january-rate') + '" data-promo-slot="bar">See the dates</a></p>' +
+    '<p class="jr-bar__text">' +
+    '<span class="jr-bar__long"><span class="jr-bar__offer"><strong>January rate: up to 30% off</strong>' +
+    '<span class="jr-bar__detail">Full Casa ' + jr.usd(jr.full) + ' \u00b7 Half Casa ' + jr.usd(jr.half) + ' USD a night \u00b7 January 6 to 31</span></span> ' +
+    '<a href="' + href + '" data-promo-slot="bar">See dates</a></span>' +
+    '<span class="jr-bar__short"><span class="jr-bar__offer"><strong>January rate:</strong> up to 30% off</span> ' +
+    '<a href="' + href + '" data-promo-slot="bar_mobile">See dates</a></span></p>' +
     '<button type="button" class="jr-bar__close" aria-label="Hide the January rate banner"><span aria-hidden="true">&times;</span></button>';
   document.body.insertBefore(bar, document.body.firstChild);
   /* A visitor holding a cached styles.css from before the offer gets no bar rather than an unstyled one. */

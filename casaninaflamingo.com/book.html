@@ -120,36 +120,9 @@
     <div class="xp-hero__cue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </section>
 
-  <!-- THE JANUARY RATE: one-off promotion for nights January 6 to 31, 2027. The site-wide bar links here.
-       main.js removes [data-promo] after January 28, 2027; delete this section in February. -->
-  <section class="jr section-padding-sm" id="january-rate" aria-labelledby="jr-title" data-promo>
-    <div class="container">
-      <div class="jr__inner fade-in">
-        <div class="jr__copy">
-          <p class="xp-eyebrow">Nights from January 6 to 31</p>
-          <h2 class="xp-display xp-display--3" id="jr-title">The January rate</h2>
-          <p class="jr__lede">Stay any nights from January 6 to 31 and the whole house is $1,999 USD a night, 20% below our high-season rate. The Half Casa, the first-floor home for four to six, is $699 USD a night, 30% below.</p>
-          <p class="jr__lede">January is the heart of the Guanacaste dry season: reliable sunshine, mornings at the pool and evenings on the rooftop.</p>
-        </div>
-        <div class="jr__rates">
-          <div class="jr__rate">
-            <p class="jr__name">Full Casa <span>7 bedrooms &middot; up to 14 guests</span></p>
-            <p class="jr__price"><s><span class="jr__sr">High-season rate </span>$2,499</s>$1,999<span class="jr__unit">USD / night</span></p>
-            <a href="#availability" data-option="full" data-cal-month="2027-01" data-promo-slot="book_full" class="xp-btn xp-btn--solid">Check Full Casa dates</a>
-          </div>
-          <div class="jr__rate">
-            <p class="jr__name">Half Casa <span>3 bedrooms &middot; 4 to 6 guests</span></p>
-            <p class="jr__price"><s><span class="jr__sr">High-season rate </span>$999</s>$699<span class="jr__unit">USD / night</span></p>
-            <a href="#availability" data-option="half" data-cal-month="2027-01" data-promo-slot="book_half" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
-          </div>
-        </div>
-      </div>
-      <p class="jr__fine fade-in">For nights from January 6 to 31, 2027. Four-night minimum. Nights outside those dates are at the seasonal rate. Subject to availability.</p>
-    </div>
-  </section>
-
-  <!-- BOOKING OPTIONS -->
-  <section class="book-options section-padding" aria-labelledby="options-title">
+  <!-- BOOKING OPTIONS. id="january-rate": the site-wide bar and the homepage hero card link here while
+       the January rate runs (the rate sits inside each card). Remove the id in February 2027. -->
+  <section class="book-options section-padding" id="january-rate" aria-labelledby="options-title">
     <div class="container">
       <div class="book-options__head fade-in">
         <p class="xp-eyebrow xp-eyebrow--center">Choose your stay</p>
@@ -170,9 +143,18 @@
             <li>Private infinity pool &middot; Rooftop terrace</li>
             <li>Elevator access &middot; 24/7 security</li>
           </ul>
+          <!-- January rate: shown in place of the "From" price below while the offer runs (styles.css hides
+               .option-card__from beside it). main.js removes [data-promo] after January 28, 2027; delete in February. -->
+          <div class="jr-card" data-promo>
+            <p class="jr-card__top"><span class="jr-card__label">The January rate</span><span class="jr-card__badge">20% off</span></p>
+            <p class="jr-card__dates">Nights from January 6 to 31</p>
+            <p class="jr-card__price"><s><span class="jr__sr">High-season rate </span>$2,499</s>$1,999<span class="jr-card__unit">USD / night</span></p>
+            <a class="jr-card__more" href="rates.html#seasons">See all seasonal rates</a>
+          </div>
           <p class="option-card__from">From<strong>$1,999 USD / night</strong><a href="rates.html#seasons">See all seasonal rates</a></p>
           <div class="booking-card__btns">
-            <a href="#availability" data-option="full" class="xp-btn xp-btn--solid">Check Full Casa dates</a>
+            <!-- data-cal-month opens the calendar on January 2027; it does nothing once that month has passed. -->
+            <a href="#availability" data-option="full" data-cal-month="2027-01" class="xp-btn xp-btn--solid">Check Full Casa dates</a>
             <a data-location="book_card_full" href="https://www.airbnb.ca/rooms/553696885568872196" target="_blank" rel="noopener" class="xp-btn xp-btn--navy">Book on Airbnb</a>
           </div>
         </article>
@@ -191,9 +173,15 @@
           </ul>
           <!-- January 5 for the 2026-27 holidays only (January 6 and 7 are at the January rate). Restore "January 7" in February 2027. -->
           <p class="booking-card__note">Not offered over the holidays, <span class="cn-nowrap">December 17 &ndash; January 5</span>.</p>
+          <div class="jr-card" data-promo>
+            <p class="jr-card__top"><span class="jr-card__label">The January rate</span><span class="jr-card__badge">30% off</span></p>
+            <p class="jr-card__dates">Nights from January 6 to 31</p>
+            <p class="jr-card__price"><s><span class="jr__sr">High-season rate </span>$999</s>$699<span class="jr-card__unit">USD / night</span></p>
+            <a class="jr-card__more" href="rates.html#seasons">See all seasonal rates</a>
+          </div>
           <p class="option-card__from">From<strong>$699 USD / night</strong><a href="rates.html#seasons">See all seasonal rates</a></p>
           <div class="booking-card__btns">
-            <a href="#availability" data-option="half" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
+            <a href="#availability" data-option="half" data-cal-month="2027-01" class="xp-btn xp-btn--solid">Check Half Casa dates</a>
             <a data-location="book_card_half" href="https://www.airbnb.ca/rooms/54124007" target="_blank" rel="noopener" class="xp-btn xp-btn--navy">Book on Airbnb</a>
           </div>
         </article>
@@ -241,13 +229,6 @@
         <p class="avail__note" data-cal-note>Live availability is being connected. Choose your dates and our team will confirm them personally, usually the same day.</p>
       </div>
 
-      <!-- Phones only (up to 768px): WhatsApp first, the form below. tracking.js sends whatsapp_click + the Ads conversion for wa.me links. -->
-      <div class="book-wa">
-        <a href="https://wa.me/16473284929?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20a%20stay%20at%20Casa%20Nina%20Flamingo." target="_blank" rel="noopener" data-location="book_mobile_top" class="xp-btn xp-btn--solid book-wa__btn">Message us on WhatsApp</a>
-        <p class="book-wa__note">The quickest way to reach us from your phone.</p>
-        <p class="book-wa__divider"><span>Or send us your details below</span></p>
-      </div>
-
       <form class="contact-form fade-in" id="availabilityForm" action="mailto:info@casaninaflamingo.com" method="POST" enctype="text/plain"
             data-endpoint="https://api.web3forms.com/submit" data-access-key="9b335964-a49e-4610-ad23-7a6d62771f0c">
         <!-- Honeypot for bots: hidden from people, never filled by them. -->
@@ -266,8 +247,10 @@
         <!-- Stay dates: filled by the availability calendar above (js/availability.js), sent by js/inquiry.js. -->
         <input type="hidden" id="checkin" name="checkin">
         <input type="hidden" id="checkout" name="checkout">
-        <p class="form-note" id="stay-note">Four-night minimum; seven nights over Christmas, New Year&rsquo;s, March Break and Easter.</p>
-        <label class="form-check"><input type="checkbox" id="dates-flexible" name="dates_flexible" value="yes"> <span>My dates are flexible</span></label>
+        <div class="form-dates">
+          <p class="form-note" id="stay-note">Four-night minimum; seven nights over Christmas, New Year&rsquo;s, March Break and Easter.</p>
+          <label class="form-check"><input type="checkbox" id="dates-flexible" name="dates_flexible" value="yes"> <span>My dates are flexible</span></label>
+        </div>
         <div class="form-row">
           <div class="form-group">
             <label for="guests">Number of Guests</label>
@@ -308,6 +291,12 @@
           <p class="form-note form-note--submit">We reply personally, usually the same day and always within 24 hours.</p>
         </div>
       </form>
+
+      <!-- Phones only (up to 768px): WhatsApp straight after the form. tracking.js sends whatsapp_click + the Ads conversion for wa.me links. -->
+      <div class="book-wa">
+        <a href="https://wa.me/16473284929?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20a%20stay%20at%20Casa%20Nina%20Flamingo." target="_blank" rel="noopener" data-location="book_mobile_below_form" class="xp-btn xp-btn--navy book-wa__btn">Message us on WhatsApp</a>
+        <p class="book-wa__note">The quickest way to reach us from your phone.</p>
+      </div>
 
       <div class="book-talk fade-in">
         <p class="book-talk__lede">Prefer to talk it through? Message us directly.</p>
@@ -876,7 +865,7 @@
   <!-- schema:end -->
   <script src="js/lenis.min.js"></script>
   <script src="js/smooth-scroll.js"></script>
-  <script src="main.js?v=20261206"></script>
+  <script src="main.js?v=20261206b"></script>
   <script src="js/inquiry.js?v=20261206b" defer></script>
   <!-- intl-tel-input 29.5.3, self-hosted in vendor/intl-tel-input -->
   <script src="vendor/intl-tel-input/js/intlTelInput.min.js"></script>
