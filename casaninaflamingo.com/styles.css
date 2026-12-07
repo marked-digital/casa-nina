@@ -2886,6 +2886,8 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 52px); }
   .page-book .book-wa{ display:block; max-width:640px; margin:36px auto 0; text-align:center; }
   .page-book .book-wa__btn{ display:block; width:100%; text-align:center; }
   .page-book .book-wa__note{ margin:12px 0 0; font-size:13px; font-weight:300; line-height:1.6; color:var(--cn-ink-muted); }
+  /* the button above already offers WhatsApp on phones: the "Prefer to talk it through?" row keeps Email Us only */
+  .page-book .book-contact-row a[href*="wa.me"]{ display:none; }
 
   .page-book .contact-form .form-group input,
   .page-book .contact-form .form-group select,
