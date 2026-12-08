@@ -33,7 +33,7 @@
 
   var endpoint   = root.getAttribute('data-endpoint') || '/api/availability';
   var monthsEl   = root.querySelector('[data-cal-months]');
-  var noteEl     = root.querySelector('[data-cal-note]');
+  var noteEl     = root.querySelector('[data-cal-note]') || document.querySelector('[data-cal-note]');   /* 2026-12-08: the note sits in the small print under the form buttons */
   var pickEl     = root.querySelector('[data-cal-pick]');
   var prevBtn    = root.querySelector('[data-cal-prev]');
   var nextBtn    = root.querySelector('[data-cal-next]');
