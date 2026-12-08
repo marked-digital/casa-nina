@@ -2975,10 +2975,8 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 52px); }
   .page-book .avail__pick:not([hidden]){ display:block; margin:16px 0 0; padding:14px 18px;
     background:rgba(194,154,91,.1); border-left:3px solid var(--cn-gold);
     font-size:15px; font-weight:500; line-height:1.4; color:var(--cn-navy); }
-  .page-book .avail__note{ margin:14px 0 0; text-align:left; }
   .page-book .form-dates{ display:flex; align-items:center; justify-content:space-between; gap:12px 32px;
     margin:0 0 32px; padding:0 0 20px; border-bottom:1px solid rgba(14,29,48,.12); }
-  .page-book .form-dates .form-note,
   .page-book .form-dates .form-check{ margin:0; }
   .page-book .form-dates .form-check{ flex:none; }
 }
@@ -2999,3 +2997,12 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 52px); }
     font:500 15px/1.4 var(--cn-body); color:var(--cn-navy); text-decoration:underline; text-decoration-color:var(--cn-gold); text-underline-offset:4px; }
   .page-book .contact-form.has-message-toggle:not(.is-message-open) .form-group--message{ display:none; }
 }
+
+/* 2026-12-08: book page small print. The minimum-stay rule and the availability
+   line moved from around the calendar to under the form buttons (after the phone
+   WhatsApp button), all screen sizes. "My dates are flexible" stays in the form. */
+.page-book .form-dates .form-check{ margin-top:0; }
+.page-book .avail{ margin-bottom:28px; }          /* the note that sat under the calendar has moved down */
+.page-book .book-fine{ max-width:640px; margin:32px auto 0; text-align:center; }
+.page-book .book-fine p{ margin:0; font-size:12px; font-weight:300; line-height:1.6; color:var(--cn-ink-muted); text-wrap:balance; }
+.page-book .book-fine p + p{ margin-top:6px; }
