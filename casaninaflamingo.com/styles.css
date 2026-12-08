@@ -2982,3 +2982,20 @@ html.has-jr-bar body{ padding-top:var(--jr-bar-h, 52px); }
   .page-book .form-dates .form-check{ margin:0; }
   .page-book .form-dates .form-check{ flex:none; }
 }
+
+/* 2026-12-08: enquiry form, fewer drop-offs (js/inquiry.js).
+   · .field-error: the message under a field that needs fixing (replaces the
+     browser's popups); the field itself gets a red hairline.
+   · .form-reveal: "Add a message" on phones; the Message box stays closed
+     until it is tapped (or a saved draft has a message). Desktop shows the
+     box as before and never the link. */
+.page-book .field-error{ margin:8px 0 0; font-size:13px; font-weight:400; line-height:1.4; color:#9b3b2e; }
+.page-book .form-row + .field-error{ margin:-12px 0 22px; }
+.page-book .contact-form [aria-invalid="true"]{ border-color:#9b3b2e; }
+.page-book .contact-form .iti:has([aria-invalid="true"]) .iti__country-container{ border-color:#9b3b2e; }
+.page-book .form-reveal{ display:none; }
+@media (max-width: 768px){
+  .page-book .form-reveal:not([hidden]){ display:block; min-height:44px; margin:-10px 0 14px; padding:10px 0; background:none; border:0; cursor:pointer;
+    font:500 15px/1.4 var(--cn-body); color:var(--cn-navy); text-decoration:underline; text-decoration-color:var(--cn-gold); text-underline-offset:4px; }
+  .page-book .contact-form.has-message-toggle:not(.is-message-open) .form-group--message{ display:none; }
+}
